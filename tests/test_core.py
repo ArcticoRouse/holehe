@@ -15,7 +15,9 @@ class CoreEmailInputTests(unittest.TestCase):
         self.assertTrue(is_email(normalized))
 
     def test_normalize_email_input_does_not_change_invalid_text(self):
-        self.assertEqual(normalize_email_input("holehe/not-an-email"), "holehe/not-an-email")
+        normalized = normalize_email_input("holehe/not-an-email")
+        self.assertEqual(normalized, "holehe/not-an-email")
+        self.assertFalse(is_email(normalized))
 
 
 if __name__ == "__main__":

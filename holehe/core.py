@@ -104,7 +104,7 @@ def is_email(email: str) -> bool:
     return bool(re.fullmatch(EMAIL_FORMAT, email))
 
 def normalize_email_input(email: str) -> str:
-    """Normalize CLI email input formats."""
+    """Normalize CLI input like `holehe/user@example.com` to `user@example.com`."""
     email = email.strip()
     if is_email(email):
         return email
