@@ -104,7 +104,11 @@ def is_email(email: str) -> bool:
     return bool(re.fullmatch(EMAIL_FORMAT, email))
 
 def normalize_email_input(email: str) -> str:
-    """Normalize CLI input like `holehe/user@example.com` to `user@example.com`."""
+    """Normalize CLI input like `holehe/user@example.com` to `user@example.com`.
+
+    Returns the original value when it is already a valid email or when no valid
+    email can be extracted from the rightmost slash-separated segment.
+    """
     email = email.strip()
     if is_email(email):
         return email
