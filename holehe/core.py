@@ -103,6 +103,23 @@ def is_email(email: str) -> bool:
 
     return bool(re.fullmatch(EMAIL_FORMAT, email))
 
+def normalize_email_input(email: str) -> str:
+    """Normalize CLI input like `holehe/user@example.com` to `user@example.com`.
+
+    Returns the original value when it is already a valid email or when no valid
+    email can be extracted from the rightmost slash-separated segment.
+    """
+    email = email.strip()
+    if is_email(email):
+        return email
+
+    if "/" in email:
+        candidate = email.rsplit("/", 1)[-1].strip()
+        if is_email(candidate):
+            return candidate
+
+    return email
+
 def print_result(data,args,email,start_time,websites):
     def print_color(text,color,args):
         if args.nocolor == False:
@@ -197,7 +214,7 @@ async def maincore():
     check_update()
     args = parser.parse_args()
     credit()
-    email=args.email[0]
+    email = normalize_email_input(args.email[0])
 
     if not is_email(email):
         exit("[-] Please enter a target email ! \nExample : holehe email@example.com")
